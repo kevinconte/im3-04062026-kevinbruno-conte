@@ -1,0 +1,30 @@
+{
+  "name": "pawperfect-backend",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/pawperfect-backend/src",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/pawperfect-backend",
+        "command": "./mvnw clean package -DskipTests"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/pawperfect-backend",
+        "command": "node ./scripts/run-backend.mjs"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/pawperfect-backend",
+        "command": "./mvnw test"
+      }
+    }
+  },
+  "tags": []
+}
